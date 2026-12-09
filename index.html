@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ta">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c56">
+  <title>மக்கள் குறை தீர்க்கும் பிரிவு</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: "Noto Sans Tamil", sans-serif;
+      color: #172b3a;
+      background: #f3f6f8;
+      font-synthesis: none;
+    }
+
+    * { box-sizing: border-box; }
+
+    body { margin: 0; min-width: 320px; }
+
+    button, input, textarea, select { font: inherit; }
+
+    button {
+      min-height: 48px;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled { cursor: not-allowed; opacity: .58; }
+
+    .topbar {
+      background: #123c56;
+      color: #fff;
+      padding: 18px max(18px, calc((100% - 760px) / 2));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .topbar h1 { margin: 0; font-size: 1.15rem; line-height: 1.5; }
+    .topbar p { margin: 3px 0 0; color: #d7e8f1; font-size: .88rem; }
+    .topbar button { min-height: 40px; padding: 8px 12px; color: #123c56; background: #fff; }
+    main { width: min(100% - 28px, 720px); margin: 22px auto 48px; }
+    .card { background: #fff; border-radius: 16px; padding: 20px; margin-bottom: 16px; box-shadow: 0 3px 14px #17364b0d; }
+    .card h2 { margin: 0 0 16px; font-size: 1.12rem; }
+    .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .row > * { flex: 1; }
+    .primary { background: #0c6b8e; color: #fff; }
+    .secondary { background: #e7f1f5; color: #124963; }
+    .danger { background: transparent; color: #85443f; border: 1px solid #d5b9b6; }
+    .field { margin: 0 0 15px; }
+    label { display: block; font-weight: 600; margin-bottom: 7px; }
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid #b9c9d2;
+      border-radius: 9px;
+      padding: 12px;
+      color: #172b3a;
+      background: #fff;
+    }
+    textarea { min-height: 88px; resize: vertical; }
+    input:focus, textarea:focus, select:focus, button:focus-visible { outline: 3px solid #81c9e2; outline-offset: 2px; }
+    .hint { margin: 7px 0 0; color: #546775; font-size: .88rem; }
+    .error { color: #9c2924; background: #fff0ef; border: 1px solid #f1c8c5; padding: 12px; border-radius: 9px; }
+    .success { color: #205b37; background: #edf8ef; border: 1px solid #c5e5cc; padding: 12px; border-radius: 9px; }
+    .notice { padding: 11px 14px; border-radius: 9px; margin-bottom: 14px; background: #fff4d7; color: #684e12; }
+    .counter { display: inline-flex; gap: 8px; align-items: center; border-radius: 999px; background: #e7f1f5; padding: 8px 13px; font-weight: 700; }
+    .camera-icon { font-size: 1.25rem; margin-right: 7px; }
+    .preview { display: block; max-width: 100%; max-height: 280px; border-radius: 9px; margin-top: 12px; }
+    .hidden { display: none !important; }
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      margin-right: 8px;
+      border: 3px solid #d7e6eb;
+      border-top-color: #0c6b8e;
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      vertical-align: middle;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .receipt-screen { max-width: 860px; margin: 22px auto; padding: 0 14px 28px; }
+    .receipt-actions { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .receipt-paper { background: #fff; padding: 14mm; box-shadow: 0 2px 12px #17364b22; }
+    .copy { min-height: 128mm; position: relative; padding: 0 3mm 8mm; font-size: 11pt; line-height: 1.5; }
+    .copy + .copy { border-top: 1px dashed #555; padding-top: 6mm; }
+    .copy-label { text-align: right; font-weight: 700; margin-bottom: 2mm; }
+    .receipt-title { border: 1.5px solid #222; text-align: center; padding: 4mm; font-size: 15pt; font-weight: 700; }
+    .receipt-meta { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 4mm 0; font-weight: 600; }
+    .receipt-details { margin: 0; padding-left: 8mm; }
+    .receipt-details li { padding: 1.3mm 0; overflow-wrap: anywhere; }
+    .signature-row { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-top: 5mm; }
+    .signature { min-width: 45mm; text-align: center; padding-top: 12mm; border-bottom: 1px solid #222; }
+    .receipt-foot { font-weight: 600; }
+
+    @media (max-width: 520px) {
+      .card { padding: 16px; }
+      .topbar { padding: 14px; }
+      .topbar h1 { font-size: 1rem; }
+      .receipt-paper { padding: 8mm; }
+      .copy { font-size: 9.5pt; min-height: 135mm; }
+      .receipt-title { font-size: 12pt; }
+    }
+
+    @page { size: A4 portrait; margin: 10mm; }
+    @media print {
+      body { background: #fff; }
+      body * { visibility: hidden !important; }
+      #receipt-screen, #receipt-screen * { visibility: visible !important; }
+      #receipt-screen { position: absolute; inset: 0; width: 100%; max-width: none; margin: 0; padding: 0; }
+      .receipt-actions { display: none !important; }
+      .receipt-paper { padding: 0; box-shadow: none; }
+      .copy { min-height: 137mm; break-inside: avoid; }
+      .copy + .copy { break-before: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>மக்கள் குறை தீர்க்கும் பிரிவு</h1>
+      <p>இராமநாதபுரம் மாவட்ட ஆட்சியர் அலுவலகம்</p>
+    </div>
+    <button id="logout-button" class="hidden" type="button">வெளியேறு</button>
+  </header>
+
+  <main id="login-screen">
+    <section class="card">
+      <h2>ஊழியர் உள்நுழைவு</h2>
+      <p class="hint">தொடர நான்கு இலக்க அலுவலக PIN-ஐ உள்ளிடவும்.</p>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="pin">4 இலக்க PIN</label>
+          <input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="current-password" required>
+        </div>
+        <button id="login-button" class="primary" type="submit">உள்நுழை</button>
+        <p id="login-message" role="alert" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+
+  <main id="app-screen" class="hidden">
+    <div id="network-notice" class="notice hidden" role="status">இணைய இணைப்பு இல்லை. மீண்டும் இணைந்ததும் முயற்சிக்கவும்.</div>
+    <section class="card">
+      <div class="row">
+        <div>
+          <h2>இன்றைய மனுக்கள்</h2>
+          <span class="counter"><span id="today-count">—</span> மனுக்கள்</span>
+          <p id="today-count-error" class="hint" role="status" aria-live="polite"></p>
+        </div>
+        <button id="count-retry" class="secondary" type="button">எண்ணிக்கையைப் புதுப்பி</button>
+        <button id="settings-toggle" class="secondary" type="button">அமைப்புகள்</button>
+      </div>
+      <div id="settings-panel" class="field hidden" style="margin-top:16px">
+        <label for="due-days">பதில் அனுப்ப வேண்டிய காலம் (நாட்கள்)</label>
+        <input id="due-days" type="number" min="1" max="365" value="30">
+        <p class="hint">இயல்புநிலை 30 நாட்கள். இந்த சாதனத்தில் மட்டும் சேமிக்கப்படும்.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>புதிய மனு பதிவு</h2>
+      <p class="hint">மனுவைப் படம் எடுத்து விவரங்களைத் தானாகப் பெறவும். பெறப்பட்ட விவரங்களைச் சரிபார்த்து திருத்தலாம்.</p>
+      <input id="image-input" class="hidden" type="file" accept="image/*" capture="environment">
+      <button id="camera-button" class="primary" type="button"><span class="camera-icon" aria-hidden="true">📷</span>மனுவை படம் எடு</button>
+      <img id="image-preview" class="preview hidden" alt="படம் எடுத்த மனு">
+      <p id="extract-status" role="status" aria-live="polite"></p>
+      <div id="extract-error" class="error hidden" role="alert"></div>
+    </section>
+
+    <section id="form-card" class="card hidden">
+      <h2>மனு விவரங்கள் சரிபார்ப்பு</h2>
+      <form id="petition-form" novalidate>
+        <div class="field">
+          <label for="name">மனுதாரர் பெயர்</label>
+          <input id="name" name="name" maxlength="160" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">தொலைபேசி எண்</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" maxlength="15" autocomplete="tel" required>
+          <p class="hint">10 இலக்க எண்ணை உள்ளிடவும்.</p>
+        </div>
+        <div class="field">
+          <label for="address">முகவரி</label>
+          <textarea id="address" name="address" maxlength="1000" autocomplete="street-address" required></textarea>
+        </div>
+        <div class="field">
+          <label for="issue">கோரிக்கை சுருக்கம்</label>
+          <textarea id="issue" name="issue" maxlength="2000" required></textarea>
+        </div>
+        <div class="field">
+          <label for="department">மனுதாரர் அணுக வேண்டிய அலுவலர் / துறை</label>
+          <select id="department" name="department" required></select>
+        </div>
+        <div id="submit-error" class="error hidden" role="alert"></div>
+        <button id="submit-button" class="primary" type="submit">மனுவைப் பதிவு செய்து ரசீது உருவாக்கு</button>
+      </form>
+    </section>
+  </main>
+
+  <main id="receipt-screen" class="receipt-screen hidden">
+    <div class="receipt-actions">
+      <button id="back-button" class="secondary" type="button">புதிய மனு</button>
+      <button id="print-button" class="primary" type="button">அச்சிடு</button>
+    </div>
+    <div id="receipt-paper" class="receipt-paper"></div>
+  </main>
+
+  <script>
+    (() => {
+      const departments = [
+        "வருவாய்த் துறை", "ஊரக வளர்ச்சித் துறை", "நகராட்சி நிர்வாகம்", "காவல் துறை",
+        "சுகாதாரத் துறை", "கல்வித் துறை", "சமூக நலத் துறை", "வேளாண்மைத் துறை",
+        "மின்சார வாரியம்", "குடிநீர் வடிகால் வாரியம்", "கூட்டுறவுத் துறை", "மற்றவை"
+      ];
+      const $ = (id) => document.getElementById(id);
+      const state = { pin: "", requestId: null, receipt: null, previewUrl: null };
+      const departmentSelect = $("department");
+      departments.forEach((department) => {
+        const option = document.createElement("option");
+        option.value = department;
+        option.textContent = department;
+        departmentSelect.append(option);
+      });
+
+      function displayDate(dateString) {
+        const parts = dateString.split("-");
+        return parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : dateString;
+      }
+
+      function setBusy(button, busy, label) {
+        button.disabled = busy;
+        button.innerHTML = busy ? `<span class="spinner" aria-hidden="true"></span>${label}` : label;
+      }
+
+      function showError(element, message) {
+        element.textContent = message;
+        element.classList.remove("hidden");
+      }
+
+      function hideError(element) {
+        element.textContent = "";
+        element.classList.add("hidden");
+      }
+
+      function showApp() {
+        $("login-screen").classList.add("hidden");
+        $("receipt-screen").classList.add("hidden");
+        $("app-screen").classList.remove("hidden");
+        $("logout-button").classList.remove("hidden");
+        loadTodayCount();
+      }
+
+      function logout() {
+        sessionStorage.removeItem("staffPin");
+        state.pin = "";
+        if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+        state.previewUrl = null;
+        $("app-screen").classList.add("hidden");
+        $("receipt-screen").classList.add("hidden");
+        $("logout-button").classList.add("hidden");
+        $("login-screen").classList.remove("hidden");
+        $("pin").value = "";
+      }
+
+      async function parseResponse(response) {
+        let data;
+        try {
+          data = await response.json();
+        } catch {
+          throw new Error("சேவையகத்திலிருந்து சரியான பதில் கிடைக்கவில்லை.");
+        }
+        if (!response.ok || data.ok === false) {
+          throw new Error(data.error || "செயல்பாட்டை முடிக்க முடியவில்லை.");
+        }
+        return data;
+      }
+
+      async function postJson(url, payload, retryable, includePin = true) {
+        if (!navigator.onLine) throw new Error("இணைய இணைப்பு இல்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.");
+        let lastError;
+        const attempts = retryable ? 3 : 1;
+        for (let attempt = 0; attempt < attempts; attempt += 1) {
+          try {
+            const headers = { "Content-Type": "application/json" };
+            if (includePin && state.pin) headers["x-staff-pin"] = state.pin;
+            const response = await fetch(url, {
+              method: "POST",
+              headers,
+              body: JSON.stringify(payload)
+            });
+            if (retryable && response.status >= 500 && attempt + 1 < attempts) {
+              await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+              continue;
+            }
+            return await parseResponse(response);
+          } catch (error) {
+            lastError = error;
+            if (!(error instanceof TypeError)) {
+              throw error;
+            }
+            if (attempt + 1 < attempts) await new Promise((resolve) => setTimeout(resolve, 600 * (attempt + 1)));
+          }
+        }
+        throw new Error(lastError && lastError.message ? `${lastError.message} மீண்டும் முயற்சிக்கவும்.` : "இணைய சேவையை அணுக முடியவில்லை. மீண்டும் முயற்சிக்கவும்.");
+      }
+
+      $("login-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const pin = $("pin").value.trim();
+        const message = $("login-message");
+        message.textContent = "";
+        if (!/^\d{4}$/.test(pin)) {
+          message.className = "error";
+          message.textContent = "சரியான 4 இலக்க PIN-ஐ உள்ளிடவும்.";
+          return;
+        }
+        setBusy($("login-button"), true, "சரிபார்க்கிறது...");
+        try {
+          await postJson("/.netlify/functions/auth", { pin }, false, false);
+          state.pin = pin;
+          sessionStorage.setItem("staffPin", pin);
+          message.textContent = "";
+          showApp();
+        } catch (error) {
+          message.className = "error";
+          message.textContent = error.message || "உள்நுழைய முடியவில்லை.";
+        } finally {
+          setBusy($("login-button"), false, "உள்நுழை");
+        }
+      });
+
+      $("logout-button").addEventListener("click", logout);
+      $("settings-toggle").addEventListener("click", () => $("settings-panel").classList.toggle("hidden"));
+      $("count-retry").addEventListener("click", loadTodayCount);
+      $("due-days").value = localStorage.getItem("dueDays") || "30";
+      $("due-days").addEventListener("change", () => {
+        const days = Number($("due-days").value);
+        if (Number.isInteger(days) && days >= 1 && days <= 365) localStorage.setItem("dueDays", String(days));
+        else $("due-days").value = localStorage.getItem("dueDays") || "30";
+      });
+
+      async function loadTodayCount() {
+        $("today-count").textContent = "…";
+        $("today-count-error").textContent = "";
+        try {
+          const result = await postJson("/.netlify/functions/sheet", { action: "count" }, true);
+          $("today-count").textContent = String(result.count);
+        } catch (error) {
+          $("today-count").textContent = "—";
+          $("today-count-error").textContent = error.message || "இன்றைய மனு எண்ணிக்கையைப் பெற முடியவில்லை.";
+        }
+      }
+
+      const imageInput = $("image-input");
+      $("camera-button").addEventListener("click", () => imageInput.click());
+
+      function loadImage(file) {
+        return new Promise((resolve, reject) => {
+          const image = new Image();
+          const url = URL.createObjectURL(file);
+          image.onload = () => {
+            URL.revokeObjectURL(url);
+            resolve(image);
+          };
+          image.onerror = () => {
+            URL.revokeObjectURL(url);
+            reject(new Error("இந்தப் படத்தைத் திறக்க முடியவில்லை. வேறு படத்தைத் தேர்வு செய்யவும்."));
+          };
+          image.src = url;
+        });
+      }
+
+      async function compressImage(file) {
+        const image = await loadImage(file);
+        const scale = Math.min(1, 1500 / Math.max(image.naturalWidth, image.naturalHeight));
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        const context = canvas.getContext("2d");
+        if (!context) throw new Error("படத்தைச் சுருக்க முடியவில்லை.");
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        const toBlob = (quality) => new Promise((resolve, reject) => {
+          canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("படத்தைத் தயாரிக்க முடியவில்லை.")), "image/jpeg", quality);
+        });
+        let blob;
+        for (const quality of [0.82, 0.68, 0.54, 0.42]) {
+          blob = await toBlob(quality);
+          if (blob.size <= 3.5 * 1024 * 1024) break;
+        }
+        if (!blob || blob.size > 3.5 * 1024 * 1024) {
+          throw new Error("படத்தை அனுப்ப முடியாத அளவு பெரியதாக உள்ளது. மீண்டும் படம் எடுக்கவும்.");
+        }
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve({
+              data: String(reader.result).split(",")[1],
+              mimeType: "image/jpeg",
+              preview: URL.createObjectURL(blob)
+            });
+            reader.onerror = () => reject(new Error("படத்தைப் படிக்க முடியவில்லை."));
+            reader.readAsDataURL(blob);
+        });
+      }
+
+      imageInput.addEventListener("change", async () => {
+        const file = imageInput.files && imageInput.files[0];
+        if (!file) return;
+        hideError($("extract-error"));
+        $("form-card").classList.add("hidden");
+        $("extract-status").innerHTML = '<span class="spinner" aria-hidden="true"></span>படத்தைத் தயாரித்து மனுவைப் படிக்கிறது...';
+        $("camera-button").disabled = true;
+        try {
+          const image = await compressImage(file);
+          if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+          state.previewUrl = image.preview;
+          $("image-preview").src = image.preview;
+          $("image-preview").classList.remove("hidden");
+          const result = await postJson("/.netlify/functions/extract", {
+            data: image.data,
+            mimeType: image.mimeType
+          }, true);
+          const details = result.details;
+          $("name").value = details.name || "";
+          $("phone").value = details.phone || "";
+          $("address").value = details.address || "";
+          $("issue").value = details.issue || "";
+          $("department").value = departments.includes(details.department) ? details.department : "மற்றவை";
+          $("form-card").classList.remove("hidden");
+          $("extract-status").textContent = "விவரங்களைச் சரிபார்த்து தேவையான திருத்தங்களைச் செய்யவும்.";
+          $("form-card").scrollIntoView({ behavior: "smooth", block: "start" });
+        } catch (error) {
+          $("extract-status").textContent = "";
+          showError($("extract-error"), error.message || "மனுவைப் படிக்க முடியவில்லை. மீண்டும் முயற்சிக்கவும்.");
+        } finally {
+          $("camera-button").disabled = false;
+          imageInput.value = "";
+        }
+      });
+
+      function tamilDigitsToAscii(value) {
+        return value.replace(/[௦-௯]/g, (digit) => String("௦௧௨௩௪௫௬௭௮௯".indexOf(digit)));
+      }
+
+      $("petition-form").addEventListener("submit", async (event) => {
+        event.preventDefault();
+        hideError($("submit-error"));
+        const phone = tamilDigitsToAscii($("phone").value).replace(/\D/g, "");
+        if (!/^\d{10}$/.test(phone)) {
+          showError($("submit-error"), "தொலைபேசி எண் சரியாக 10 இலக்கங்களாக இருக்க வேண்டும்.");
+          $("phone").focus();
+          return;
+        }
+        const days = Number($("due-days").value);
+        if (!Number.isInteger(days) || days < 1 || days > 365) {
+          showError($("submit-error"), "பதில் காலம் 1 முதல் 365 நாட்களுக்குள் இருக்க வேண்டும்.");
+          return;
+        }
+        if (!state.requestId) state.requestId = crypto.randomUUID();
+        const payload = {
+          action: "submit",
+          requestId: state.requestId,
+          dueDays: days,
+          name: $("name").value.trim(),
+          phone,
+          address: $("address").value.trim(),
+          issue: $("issue").value.trim(),
+          department: $("department").value
+        };
+        if (!payload.name || !payload.address || !payload.issue) {
+          showError($("submit-error"), "பெயர், முகவரி மற்றும் கோரிக்கை விவரங்களை நிரப்பவும்.");
+          return;
+        }
+        setBusy($("submit-button"), true, "பதிவு செய்கிறது...");
+        try {
+          const result = await postJson("/.netlify/functions/sheet", payload, true);
+          state.receipt = {
+            ...payload,
+            token: result.token,
+            date: result.date,
+            dueDate: result.dueDate
+          };
+          state.requestId = null;
+          renderReceipt(state.receipt);
+          $("app-screen").classList.add("hidden");
+          $("receipt-screen").classList.remove("hidden");
+          loadTodayCount();
+          window.scrollTo(0, 0);
+        } catch (error) {
+          showError($("submit-error"), error.message || "பதிவு செய்ய முடியவில்லை. மீண்டும் முயற்சிக்கவும்.");
+        } finally {
+          setBusy($("submit-button"), false, "மனுவைப் பதிவு செய்து ரசீது உருவாக்கு");
+        }
+      });
+
+      function escapeHtml(value) {
+        return String(value).replace(/[&<>"']/g, (character) => ({
+          "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+        }[character]));
+      }
+
+      function makeCopy(data, label) {
+        return `<section class="copy">
+          <div class="copy-label">${label}</div>
+          <div class="receipt-title">மக்கள் குறை தீர்க்கும் பிரிவு</div>
+          <div class="receipt-meta"><span>மனு எண்: ${escapeHtml(data.token)}</span><span>நாள்: ${escapeHtml(displayDate(data.date))}</span></div>
+          <ol class="receipt-details">
+            <li><strong>மனுதாரர் பெயர்:</strong> ${escapeHtml(data.name)}</li>
+            <li><strong>முகவரி:</strong> ${escapeHtml(data.address)}</li>
+            <li><strong>தொலைபேசி எண்:</strong> ${escapeHtml(data.phone)}</li>
+            <li><strong>கோரிக்கை விவரம் தொகுப்பு:</strong> ${escapeHtml(data.issue)}</li>
+            <li><strong>மனுதாரர் அணுக வேண்டிய அலுவலரின் விவரம்:</strong> ${escapeHtml(data.department)}</li>
+            <li><strong>மனுதாரருக்கு முடிவான பதில் அலுவலர் அனுப்ப வேண்டிய தேதி:</strong> ${escapeHtml(displayDate(data.dueDate))}</li>
+          </ol>
+          <div class="signature-row"><div class="receipt-foot">மாவட்ட ஆட்சியருக்காக,<br>இராமநாதபுரம்</div><div class="signature">கையொப்பம்</div></div>
+        </section>`;
+      }
+
+      function renderReceipt(data) {
+        $("receipt-paper").innerHTML = makeCopy(data, "அலுவலக நகல்") + makeCopy(data, "மனுதாரர் நகல்");
+      }
+
+      $("print-button").addEventListener("click", () => window.print());
+      $("back-button").addEventListener("click", () => {
+        if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+        state.previewUrl = null;
+        $("receipt-screen").classList.add("hidden");
+        $("app-screen").classList.remove("hidden");
+        $("petition-form").reset();
+        $("form-card").classList.add("hidden");
+        $("image-preview").classList.add("hidden");
+        $("extract-status").textContent = "";
+        hideError($("extract-error"));
+        window.scrollTo(0, 0);
+      });
+
+      function updateNetworkNotice() {
+        $("network-notice").classList.toggle("hidden", navigator.onLine);
+      }
+      window.addEventListener("online", updateNetworkNotice);
+      window.addEventListener("offline", updateNetworkNotice);
+      updateNetworkNotice();
+
+      const savedPin = sessionStorage.getItem("staffPin");
+      if (savedPin && /^\d{4}$/.test(savedPin)) {
+        state.pin = savedPin;
+        showApp();
+      }
+    })();
+  </script>
+</body>
+</html>
