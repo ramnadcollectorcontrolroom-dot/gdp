@@ -5,7 +5,8 @@
 ## தேவைகள்
 
 - Netlify கணக்கு மற்றும் இந்தக் கோப்புகளைக் கொண்ட Git repository
-- Anthropic API key
+- Google Gemini API key
+- Gemini model name
 - Google Spreadsheet மற்றும் அதனுடன் இணைக்கப்பட்ட Apps Script
 - பணியாளர்களுக்கான நான்கு இலக்க PIN
 
@@ -27,7 +28,8 @@
 
    | மாறி | மதிப்பு |
    | --- | --- |
-   | `ANTHROPIC_API_KEY` | Anthropic Console-இல் உருவாக்கிய API key |
+   | `GEMINI_API_KEY` | Google AI Studio அல்லது Google Gemini API-இல் உருவாக்கிய API key |
+   | `GEMINI_MODEL` | பயன்படுத்த வேண்டிய Gemini மாதிரி பெயர் (உதா. `gemini-2.5-flash`) |
    | `SHEET_URL` | Google Apps Script Web app-இன் HTTPS `/exec` URL |
    | `SHEET_SHARED_SECRET` | Apps Script Script properties-இல் சேர்த்த அதே ரகசியம் |
    | `STAFF_PIN` | பணியாளர் உள்நுழைவுக்கான 4 இலக்க PIN (உதா. `4826`) |
@@ -39,7 +41,7 @@
 ## செயல்பாடு மற்றும் பராமரிப்பு
 
 - `STAFF_PIN` Netlify Function-களில் சரிபார்க்கப்படுகிறது; PIN தவறாக இருந்தால் படித்தல் மற்றும் Sheet செயல்கள் நிராகரிக்கப்படும். PIN-ஐ பகிராமல் வைத்திருந்து, தேவையானபோது மாற்றி redeploy செய்யவும்.
-- படம் உலாவியிலேயே அதிகபட்சம் 1500px ஆகச் சுருக்கப்படும். Anthropic key server-side Netlify Function-இல் மட்டுமே பயன்படுத்தப்படுகிறது.
+- படம் உலாவியிலேயே அதிகபட்சம் 1500px ஆகச் சுருக்கப்படும். `GEMINI_API_KEY` server-side Netlify Function-இல் மட்டுமே பயன்படுத்தப்படுகிறது. `GEMINI_MODEL` environment variable-ல் மாதிரி பெயர் அமைக்கப்படுகிறது; code-ல் hardcode செய்யப்படாது.
 - Netlify Functions வழியாகவே Google Apps Script அழைக்கப்படுவதால் Sheet URL மற்றும் பகிரப்பட்ட ரகசியம் browser-க்கு அனுப்பப்படாது.
 - பதில் காலத்தை **அமைப்புகள்** பகுதியில் 1–365 நாட்களுக்குள் மாற்றலாம்; அது அந்தச் சாதனத்தில் சேமிக்கப்படும். இயல்புநிலை 30 நாட்கள்.
 - மனு எண் `GDP-YYMMDD-001` வடிவில், ஒவ்வொரு நாளும் 001-இல் தொடங்கும். ஒரே கோரிக்கை மீண்டும் அனுப்பப்பட்டால் duplicate பதிவு தவிர்க்கப்படும்.
